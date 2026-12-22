@@ -2,11 +2,12 @@ import { useState } from "react";
 import Image from "next/image";
 import type { GetStaticProps, NextPage } from "next";
 import CopyToClipboard from "react-copy-to-clipboard";
-import { CheckCircleIcon, DocumentDuplicateIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon, CommandLineIcon, DocumentDuplicateIcon } from "@heroicons/react/24/outline";
 import { HooksExample } from "~~/components/HooksExample";
 import { MetaHeader } from "~~/components/MetaHeader";
 import { SE2Stats, SE2StatsData } from "~~/components/SE2Stats";
 import { SkillCardMini } from "~~/components/SkillCardMini";
+import { SKILL_MD_URL, SkillsExample } from "~~/components/SkillsExample";
 import TrackedLink from "~~/components/TrackedLink";
 
 type HomeProps = {
@@ -15,22 +16,23 @@ type HomeProps = {
 
 const Home: NextPage<HomeProps> = ({ se2Stats }) => {
   const [npxCommandCopied, setNpxCommandCopied] = useState(false);
+  const [skillUrlCopied, setSkillUrlCopied] = useState(false);
 
   const featuredSkills = [
     {
       name: "Ponder",
-      description: "Index onchain data with a Ponder backend.",
+      description: "Self-hosted contract event indexing with GraphQL and SQL.",
       href: "https://docs.scaffoldeth.io/build-with-ai/ponder",
     },
     {
       name: "ERC-721",
-      description: "Add an ERC-721 NFT token contract to your project.",
+      description: "Mint, manage metadata, and render on-chain NFTs.",
       href: "https://docs.scaffoldeth.io/build-with-ai/erc-721",
     },
     {
-      name: "Subgraph",
-      description: "Index events with a The Graph subgraph.",
-      href: "https://docs.scaffoldeth.io/build-with-ai/subgraph",
+      name: "x402",
+      description: "Gate API routes and pages with stablecoin micropayments.",
+      href: "https://docs.scaffoldeth.io/build-with-ai/x402",
     },
   ];
 
@@ -114,16 +116,16 @@ const Home: NextPage<HomeProps> = ({ se2Stats }) => {
                 <Image src="/assets/ghIcon.png" alt="github icon" height={20} width={20} />
               </TrackedLink>
             </div>
-            <div className="divider px-6 sm:px-20 my-3">OR</div>
-            <div className="flex flex-col items-center gap-1 mx-2 mb-1">
-              <div className="flex items-center gap-2">
-                <div className="badge badge-success">New</div>
-                <p className="m-0 text-center text-sm sm:text-base font-medium">Build features with AI Skills</p>
-              </div>
+            <div className="flex flex-col items-center gap-1 mx-2 mt-2 mb-1">
+              <p className="m-0 text-center text-sm sm:text-base font-medium">Built-in Skills</p>
               <p className="m-0 text-center text-sm">
-                Reusable AI agent instructions that add features to your project.{" "}
+                Ships in <code>.agents/skills/</code> with <code>AGENTS.md</code> and{" "}
+                <TrackedLink id="ETHSkillsHero" href="https://ethskills.com" className="link">
+                  ETHSkills
+                </TrackedLink>
+                .{" "}
                 <TrackedLink id="SkillsOverviewHero" href="https://docs.scaffoldeth.io/build-with-ai" className="link">
-                  Read the overview →
+                  Overview →
                 </TrackedLink>
               </p>
             </div>
@@ -135,7 +137,7 @@ const Home: NextPage<HomeProps> = ({ se2Stats }) => {
             <div className="w-full max-w-5xl flex justify-end">
               <p className="m-0 text-center lg:text-left link">
                 <TrackedLink id="SkillsListHero" href="https://docs.scaffoldeth.io/build-with-ai/skills">
-                  Explore all the skills
+                  Explore all skills
                 </TrackedLink>
               </p>
             </div>
@@ -207,6 +209,84 @@ const Home: NextPage<HomeProps> = ({ se2Stats }) => {
               <p className="m-auto text-center lg:text-left lg:mx-0 max-w-[400px] md:max-w-md lg:max-w-none lg:w-3/4 link">
                 <TrackedLink id="Components" href="https://docs.scaffoldeth.io/components/">
                   Check out all the components
+                </TrackedLink>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Skills Section */}
+      <div id="skills-section" className="bg-base-200">
+        <div className="container max-w-[90%] lg:max-w-7xl m-auto py-16 lg:py-20 lg:px-12 flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-0">
+          <div className="w-full lg:w-3/5 lg:order-2 lg:pl-20">
+            <SkillsExample />
+          </div>
+
+          <div className="w-full lg:w-2/5 lg:order-1 space-y-6">
+            <div className="flex items-center justify-center lg:flex-col lg:items-start lg:justify-start gap-2 pt-4 lg:pt-0">
+              <CommandLineIcon className="h-7 w-7" aria-hidden="true" />
+              <p className="text-center lg:text-left text-xl m-0 font-light">SKILLS</p>
+            </div>
+            <h2 className="text-2xl lg:text-4xl text-center lg:text-left font-medium">
+              Built for coding agents out of the box
+            </h2>
+            <div className="text-center lg:text-left space-y-4 max-w-[450px] md:max-w-[600px] lg:max-w-none m-auto lg:mx-0 md:px-12 lg:px-0">
+              <p>
+                Every Scaffold-ETH 2 project ships with <code>AGENTS.md</code> and a curated set of skills in{" "}
+                <code>.agents/skills/</code>, combining SE-2 integration patterns with core Ethereum knowledge from{" "}
+                <TrackedLink id="ETHSkillsSection" href="https://ethskills.com" className="link">
+                  ETHSkills
+                </TrackedLink>
+                .
+              </p>
+              <p>
+                Point your coding agent at <code>docs.scaffoldeth.io/SKILL.md</code> to scaffold a new dApp from
+                scratch, or describe what you want to build inside your project.
+              </p>
+            </div>
+            <p
+              className="m-auto text-center lg:text-left lg:mx-0 max-w-[400px] lg:max-w-none"
+              style={{ marginBottom: "-1rem" }}
+            >
+              Start with your agent:
+            </p>
+            <div className="w-full max-w-[450px] mx-auto lg:mx-0">
+              <CopyToClipboard
+                text={SKILL_MD_URL}
+                onCopy={() => {
+                  setSkillUrlCopied(true);
+                  setTimeout(() => {
+                    setSkillUrlCopied(false);
+                  }, 800);
+                }}
+              >
+                <button
+                  type="button"
+                  aria-label={skillUrlCopied ? "Copied SKILL.md URL" : "Copy SKILL.md URL"}
+                  className="w-full flex items-center justify-between border-2 border-primary rounded-xl px-3 py-2 text-xs sm:text-sm bg-transparent cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <span className="mr-2 truncate">{SKILL_MD_URL}</span>
+                  {skillUrlCopied ? (
+                    <CheckCircleIcon className="text-xl font-normal h-6 w-4 flex-shrink-0" aria-hidden="true" />
+                  ) : (
+                    <DocumentDuplicateIcon className="text-xl font-normal h-6 w-4 flex-shrink-0" aria-hidden="true" />
+                  )}
+                </button>
+              </CopyToClipboard>
+              <span className="sr-only" role="status" aria-live="polite">
+                {skillUrlCopied ? "Copied SKILL.md URL to clipboard" : ""}
+              </span>
+            </div>
+            <div className="space-y-3">
+              <p className="m-auto text-center lg:text-left lg:mx-0 max-w-[400px] lg:max-w-none lg:pr-6 link">
+                <TrackedLink id="SkillsSectionList" href="https://docs.scaffoldeth.io/build-with-ai/skills">
+                  Browse all skills
+                </TrackedLink>
+              </p>
+              <p className="m-auto text-center lg:text-left lg:mx-0 max-w-[400px] lg:max-w-none lg:pr-6 link">
+                <TrackedLink id="SkillsSectionGuide" href="https://docs.scaffoldeth.io/build-with-ai">
+                  Read the guide
                 </TrackedLink>
               </p>
             </div>
