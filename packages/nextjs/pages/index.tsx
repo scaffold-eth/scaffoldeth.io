@@ -115,16 +115,13 @@ const Home: NextPage<HomeProps> = ({ se2Stats }) => {
               </TrackedLink>
             </div>
             <div className="flex flex-col items-center gap-1 mx-2 mt-2 mb-1">
-              <p className="m-0 text-center text-sm sm:text-base font-medium">Built for coding agents out of the box</p>
+              <p className="m-0 text-center text-sm sm:text-base font-medium">Built for coding agents</p>
               <p className="m-0 text-center text-sm">
-                Every project ships with built-in Skills and{" "}
+                Ships with SE-2 skills and{" "}
                 <TrackedLink id="ETHSkillsHero" href="https://ethskills.com" className="link">
                   ETHSkills
                 </TrackedLink>
-                .{" "}
-                <TrackedLink id="SkillsOverviewHero" href="https://docs.scaffoldeth.io/build-with-ai" className="link">
-                  Learn more →
-                </TrackedLink>
+                .
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full max-w-5xl">
@@ -132,12 +129,14 @@ const Home: NextPage<HomeProps> = ({ se2Stats }) => {
                 <SkillCardMini key={index} skill={skill} />
               ))}
             </div>
-            <div className="w-full max-w-5xl flex justify-end">
-              <p className="m-0 text-center lg:text-left link">
-                <TrackedLink id="SkillsListHero" href="https://docs.scaffoldeth.io/build-with-ai/skills">
-                  Explore all skills
-                </TrackedLink>
-              </p>
+            <div className="w-full max-w-5xl flex justify-end items-center gap-3 text-sm sm:text-base">
+              <TrackedLink id="SkillsOverviewHero" href="https://docs.scaffoldeth.io/build-with-ai" className="link">
+                Learn more
+              </TrackedLink>
+              <span aria-hidden="true">·</span>
+              <TrackedLink id="SkillsListHero" href="https://docs.scaffoldeth.io/build-with-ai/skills" className="link">
+                Explore all skills
+              </TrackedLink>
             </div>
           </div>
         </div>
